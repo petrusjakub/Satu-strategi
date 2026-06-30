@@ -121,9 +121,12 @@ function animateCounters() {
   const counters = document.querySelectorAll('.stat-number');
   
   counters.forEach(counter => {
-    const text = counter.textContent;
-    const target = parseInt(text.replace(/[^0-9]/g, ''));
-    const suffix = text.replace(/[0-9]/g, '');
+    const target = parseInt(counter.getAttribute('data-target'), 10);
+    const suffix = counter.getAttribute('data-suffix') || '';
+
+    // Guard against NaN or invalid targets
+    if (isNaN(target) || target <= 0) return;
+
     let current = 0;
     const increment = target / 50;
     const timer = setInterval(() => {
@@ -149,3 +152,9 @@ const heroObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.3 });
 
 heroObserver.observe(heroSection);
+
+// ===== Dynamic Copyright Year =====
+const copyrightYearEl = document.getElementById('copyrightYear');
+if (copyrightYearEl) {
+  copyrightYearEl.textContent = new Date().getFullYear();
+}

@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Petrus Jakub - Smart Saving | Solusi Keuangan Cerdas</title>
     <meta name="description" content="Smart Saving bersama Petrus Jakub. Perencanaan keuangan, proteksi, investasi, dan dana pensiun yang gak ribet!">
+    <!-- Prevent FOUC: set theme before render -->
+    <script>
+      document.documentElement.setAttribute('data-theme',
+        localStorage.getItem('theme') || 'light');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,6 +17,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Skip to content link for keyboard navigation -->
+    <a href="#hero" class="skip-link">Skip to content</a>
     <!-- Navbar -->
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
@@ -61,15 +68,15 @@
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <span class="stat-number">500+</span>
+                        <span class="stat-number" data-target="500" data-suffix="+">500+</span>
                         <span class="stat-label">Nasabah Happy</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-number">10+</span>
+                        <span class="stat-number" data-target="10" data-suffix="+">10+</span>
                         <span class="stat-label">Tahun Pengalaman</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-number">99%</span>
+                        <span class="stat-number" data-target="99" data-suffix="%">99%</span>
                         <span class="stat-label">Puas Banget</span>
                     </div>
                 </div>
@@ -418,7 +425,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Petrus Jakub - Smart Saving. All rights reserved.</p>
+                <p>&copy; <span id="copyrightYear"></span> Petrus Jakub - Smart Saving. All rights reserved.</p>
             </div>
         </div>
     </footer>

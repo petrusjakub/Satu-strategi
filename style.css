@@ -19,8 +19,8 @@
   --radius-lg: 20px;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
-  --font-main: 'Inter', sans-serif;
-  --font-heading: 'Poppins', sans-serif;
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 
 [data-theme="dark"] {
@@ -40,6 +40,37 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+/* ===== Skip Link (Accessibility) ===== */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 10000;
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 0 0 8px 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ===== Focus Visible (Accessibility) ===== */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
 }
 
 html {
@@ -1148,6 +1179,7 @@ section {
   .pastijaga-content h2 { font-size: 1.8rem; }
   .cta-content h2 { font-size: 1.8rem; }
   .floating-wa { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 1.5rem; }
+  .wa-tooltip { display: none; }
 }
 
 @media (max-width: 480px) {
@@ -1156,4 +1188,14 @@ section {
   .btn-lg { padding: 14px 28px; font-size: 1rem; }
   .hero { padding: 80px 0 40px; }
   .hero h1 { font-size: 1.7rem; }
+}
+
+/* ===== Reduced Motion (Accessibility) ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
